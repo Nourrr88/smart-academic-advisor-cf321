@@ -1,0 +1,74 @@
+{
+  "catalog": [
+    [
+      "ProgrammingI",
+      "CS101",
+      "Programming I",
+      []
+    ],
+    [
+      "ProgrammingII",
+      "CS102",
+      "Programming II",
+      [
+        "ProgrammingI"
+      ]
+    ],
+    [
+      "DiscreteMath",
+      "MA101",
+      "Discrete Mathematics",
+      []
+    ],
+    [
+      "IntroAI",
+      "AI201",
+      "Introduction to AI",
+      [
+        "ProgrammingII",
+        "DiscreteMath"
+      ]
+    ],
+    [
+      "DataStructures",
+      "CS201",
+      "Data Structures",
+      [
+        "ProgrammingII"
+      ]
+    ]
+  ],
+  "students": {
+    "Mina": [
+      "ProgrammingI",
+      "ProgrammingII"
+    ],
+    "Sara": [
+      "ProgrammingI",
+      "DiscreteMath"
+    ],
+    "Karim": []
+  },
+  "candidates": {
+    "Mina": [
+      "IntroAI",
+      "DataStructures"
+    ],
+    "Sara": [
+      "ProgrammingII",
+      "IntroAI",
+      "DataStructures"
+    ],
+    "Karim": [
+      "ProgrammingI",
+      "DiscreteMath",
+      "ProgrammingII",
+      "IntroAI",
+      "DataStructures"
+    ]
+  },
+  "demoChange": {
+    "student": "Mina",
+    "completed": "DiscreteMath"
+  }
+}

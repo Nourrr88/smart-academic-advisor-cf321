@@ -1,0 +1,286 @@
+<?xml version='1.0' encoding='utf-8'?>
+<rdf:RDF xmlns:a="https://example.org/cf321/smart-academic-advisor#" xmlns:owl="http://www.w3.org/2002/07/owl#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#">
+  <owl:Ontology rdf:about="https://example.org/cf321/smart-academic-advisor">
+    <owl:versionIRI rdf:resource="https://example.org/cf321/smart-academic-advisor/demo-after" />
+    <rdfs:comment>CF321 project. Fictional catalog and records; no real academic information.</rdfs:comment>
+  </owl:Ontology>
+  <owl:Class rdf:about="https://example.org/cf321/smart-academic-advisor#Student">
+    <rdfs:comment>Fictional learner</rdfs:comment>
+  </owl:Class>
+  <owl:Class rdf:about="https://example.org/cf321/smart-academic-advisor#Course">
+    <rdfs:comment>Catalog entry</rdfs:comment>
+  </owl:Class>
+  <owl:Class rdf:about="https://example.org/cf321/smart-academic-advisor#CourseCandidate">
+    <rdfs:comment>One student and course pair requested for consideration</rdfs:comment>
+  </owl:Class>
+  <owl:Class rdf:about="https://example.org/cf321/smart-academic-advisor#EligibleCandidate">
+    <rdfs:comment>A candidate supported by the modeled prerequisite rules</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="https://example.org/cf321/smart-academic-advisor#CourseCandidate" />
+  </owl:Class>
+  <owl:ObjectProperty rdf:about="https://example.org/cf321/smart-academic-advisor#completedCourse">
+    <rdfs:domain rdf:resource="https://example.org/cf321/smart-academic-advisor#Student" />
+    <rdfs:range rdf:resource="https://example.org/cf321/smart-academic-advisor#Course" />
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://example.org/cf321/smart-academic-advisor#requiresCourse">
+    <rdfs:domain rdf:resource="https://example.org/cf321/smart-academic-advisor#Course" />
+    <rdfs:range rdf:resource="https://example.org/cf321/smart-academic-advisor#Course" />
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://example.org/cf321/smart-academic-advisor#hasStudent">
+    <rdfs:domain rdf:resource="https://example.org/cf321/smart-academic-advisor#CourseCandidate" />
+    <rdfs:range rdf:resource="https://example.org/cf321/smart-academic-advisor#Student" />
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty" />
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://example.org/cf321/smart-academic-advisor#forCourse">
+    <rdfs:domain rdf:resource="https://example.org/cf321/smart-academic-advisor#CourseCandidate" />
+    <rdfs:range rdf:resource="https://example.org/cf321/smart-academic-advisor#Course" />
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty" />
+  </owl:ObjectProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/cf321/smart-academic-advisor#courseCode">
+    <rdfs:domain rdf:resource="https://example.org/cf321/smart-academic-advisor#Course" />
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string" />
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty" />
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/cf321/smart-academic-advisor#courseTitle">
+    <rdfs:domain rdf:resource="https://example.org/cf321/smart-academic-advisor#Course" />
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string" />
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty" />
+  </owl:DatatypeProperty>
+  <owl:NamedIndividual rdf:about="https://example.org/cf321/smart-academic-advisor#ProgrammingI">
+    <rdf:type rdf:resource="https://example.org/cf321/smart-academic-advisor#Course" />
+    <a:courseCode rdf:datatype="http://www.w3.org/2001/XMLSchema#string">CS101</a:courseCode>
+    <a:courseTitle rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Programming I</a:courseTitle>
+  </owl:NamedIndividual>
+  <owl:Class rdf:about="https://example.org/cf321/smart-academic-advisor#EligibleForProgrammingI">
+    <rdfs:subClassOf rdf:resource="https://example.org/cf321/smart-academic-advisor#EligibleCandidate" />
+    <owl:equivalentClass>
+      <owl:Class>
+        <owl:intersectionOf rdf:parseType="Collection">
+          <rdf:Description rdf:about="https://example.org/cf321/smart-academic-advisor#CourseCandidate" />
+          <owl:Restriction>
+            <owl:onProperty rdf:resource="https://example.org/cf321/smart-academic-advisor#forCourse" />
+            <owl:hasValue rdf:resource="https://example.org/cf321/smart-academic-advisor#ProgrammingI" />
+          </owl:Restriction>
+        </owl:intersectionOf>
+      </owl:Class>
+    </owl:equivalentClass>
+  </owl:Class>
+  <owl:NamedIndividual rdf:about="https://example.org/cf321/smart-academic-advisor#ProgrammingII">
+    <rdf:type rdf:resource="https://example.org/cf321/smart-academic-advisor#Course" />
+    <a:courseCode rdf:datatype="http://www.w3.org/2001/XMLSchema#string">CS102</a:courseCode>
+    <a:courseTitle rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Programming II</a:courseTitle>
+    <a:requiresCourse rdf:resource="https://example.org/cf321/smart-academic-advisor#ProgrammingI" />
+  </owl:NamedIndividual>
+  <owl:Class rdf:about="https://example.org/cf321/smart-academic-advisor#EligibleForProgrammingII">
+    <rdfs:subClassOf rdf:resource="https://example.org/cf321/smart-academic-advisor#EligibleCandidate" />
+    <owl:equivalentClass>
+      <owl:Class>
+        <owl:intersectionOf rdf:parseType="Collection">
+          <rdf:Description rdf:about="https://example.org/cf321/smart-academic-advisor#CourseCandidate" />
+          <owl:Restriction>
+            <owl:onProperty rdf:resource="https://example.org/cf321/smart-academic-advisor#forCourse" />
+            <owl:hasValue rdf:resource="https://example.org/cf321/smart-academic-advisor#ProgrammingII" />
+          </owl:Restriction>
+          <owl:Restriction>
+            <owl:onProperty rdf:resource="https://example.org/cf321/smart-academic-advisor#hasStudent" />
+            <owl:someValuesFrom>
+              <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                  <rdf:Description rdf:about="https://example.org/cf321/smart-academic-advisor#Student" />
+                  <owl:Restriction>
+                    <owl:onProperty rdf:resource="https://example.org/cf321/smart-academic-advisor#completedCourse" />
+                    <owl:hasValue rdf:resource="https://example.org/cf321/smart-academic-advisor#ProgrammingI" />
+                  </owl:Restriction>
+                </owl:intersectionOf>
+              </owl:Class>
+            </owl:someValuesFrom>
+          </owl:Restriction>
+        </owl:intersectionOf>
+      </owl:Class>
+    </owl:equivalentClass>
+  </owl:Class>
+  <owl:NamedIndividual rdf:about="https://example.org/cf321/smart-academic-advisor#DiscreteMath">
+    <rdf:type rdf:resource="https://example.org/cf321/smart-academic-advisor#Course" />
+    <a:courseCode rdf:datatype="http://www.w3.org/2001/XMLSchema#string">MA101</a:courseCode>
+    <a:courseTitle rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Discrete Mathematics</a:courseTitle>
+  </owl:NamedIndividual>
+  <owl:Class rdf:about="https://example.org/cf321/smart-academic-advisor#EligibleForDiscreteMath">
+    <rdfs:subClassOf rdf:resource="https://example.org/cf321/smart-academic-advisor#EligibleCandidate" />
+    <owl:equivalentClass>
+      <owl:Class>
+        <owl:intersectionOf rdf:parseType="Collection">
+          <rdf:Description rdf:about="https://example.org/cf321/smart-academic-advisor#CourseCandidate" />
+          <owl:Restriction>
+            <owl:onProperty rdf:resource="https://example.org/cf321/smart-academic-advisor#forCourse" />
+            <owl:hasValue rdf:resource="https://example.org/cf321/smart-academic-advisor#DiscreteMath" />
+          </owl:Restriction>
+        </owl:intersectionOf>
+      </owl:Class>
+    </owl:equivalentClass>
+  </owl:Class>
+  <owl:NamedIndividual rdf:about="https://example.org/cf321/smart-academic-advisor#IntroAI">
+    <rdf:type rdf:resource="https://example.org/cf321/smart-academic-advisor#Course" />
+    <a:courseCode rdf:datatype="http://www.w3.org/2001/XMLSchema#string">AI201</a:courseCode>
+    <a:courseTitle rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Introduction to AI</a:courseTitle>
+    <a:requiresCourse rdf:resource="https://example.org/cf321/smart-academic-advisor#ProgrammingII" />
+    <a:requiresCourse rdf:resource="https://example.org/cf321/smart-academic-advisor#DiscreteMath" />
+  </owl:NamedIndividual>
+  <owl:Class rdf:about="https://example.org/cf321/smart-academic-advisor#EligibleForIntroAI">
+    <rdfs:subClassOf rdf:resource="https://example.org/cf321/smart-academic-advisor#EligibleCandidate" />
+    <owl:equivalentClass>
+      <owl:Class>
+        <owl:intersectionOf rdf:parseType="Collection">
+          <rdf:Description rdf:about="https://example.org/cf321/smart-academic-advisor#CourseCandidate" />
+          <owl:Restriction>
+            <owl:onProperty rdf:resource="https://example.org/cf321/smart-academic-advisor#forCourse" />
+            <owl:hasValue rdf:resource="https://example.org/cf321/smart-academic-advisor#IntroAI" />
+          </owl:Restriction>
+          <owl:Restriction>
+            <owl:onProperty rdf:resource="https://example.org/cf321/smart-academic-advisor#hasStudent" />
+            <owl:someValuesFrom>
+              <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                  <rdf:Description rdf:about="https://example.org/cf321/smart-academic-advisor#Student" />
+                  <owl:Restriction>
+                    <owl:onProperty rdf:resource="https://example.org/cf321/smart-academic-advisor#completedCourse" />
+                    <owl:hasValue rdf:resource="https://example.org/cf321/smart-academic-advisor#ProgrammingII" />
+                  </owl:Restriction>
+                  <owl:Restriction>
+                    <owl:onProperty rdf:resource="https://example.org/cf321/smart-academic-advisor#completedCourse" />
+                    <owl:hasValue rdf:resource="https://example.org/cf321/smart-academic-advisor#DiscreteMath" />
+                  </owl:Restriction>
+                </owl:intersectionOf>
+              </owl:Class>
+            </owl:someValuesFrom>
+          </owl:Restriction>
+        </owl:intersectionOf>
+      </owl:Class>
+    </owl:equivalentClass>
+  </owl:Class>
+  <owl:NamedIndividual rdf:about="https://example.org/cf321/smart-academic-advisor#DataStructures">
+    <rdf:type rdf:resource="https://example.org/cf321/smart-academic-advisor#Course" />
+    <a:courseCode rdf:datatype="http://www.w3.org/2001/XMLSchema#string">CS201</a:courseCode>
+    <a:courseTitle rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Data Structures</a:courseTitle>
+    <a:requiresCourse rdf:resource="https://example.org/cf321/smart-academic-advisor#ProgrammingII" />
+  </owl:NamedIndividual>
+  <owl:Class rdf:about="https://example.org/cf321/smart-academic-advisor#EligibleForDataStructures">
+    <rdfs:subClassOf rdf:resource="https://example.org/cf321/smart-academic-advisor#EligibleCandidate" />
+    <owl:equivalentClass>
+      <owl:Class>
+        <owl:intersectionOf rdf:parseType="Collection">
+          <rdf:Description rdf:about="https://example.org/cf321/smart-academic-advisor#CourseCandidate" />
+          <owl:Restriction>
+            <owl:onProperty rdf:resource="https://example.org/cf321/smart-academic-advisor#forCourse" />
+            <owl:hasValue rdf:resource="https://example.org/cf321/smart-academic-advisor#DataStructures" />
+          </owl:Restriction>
+          <owl:Restriction>
+            <owl:onProperty rdf:resource="https://example.org/cf321/smart-academic-advisor#hasStudent" />
+            <owl:someValuesFrom>
+              <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                  <rdf:Description rdf:about="https://example.org/cf321/smart-academic-advisor#Student" />
+                  <owl:Restriction>
+                    <owl:onProperty rdf:resource="https://example.org/cf321/smart-academic-advisor#completedCourse" />
+                    <owl:hasValue rdf:resource="https://example.org/cf321/smart-academic-advisor#ProgrammingII" />
+                  </owl:Restriction>
+                </owl:intersectionOf>
+              </owl:Class>
+            </owl:someValuesFrom>
+          </owl:Restriction>
+        </owl:intersectionOf>
+      </owl:Class>
+    </owl:equivalentClass>
+  </owl:Class>
+  <owl:NamedIndividual rdf:about="https://example.org/cf321/smart-academic-advisor#Mina">
+    <rdf:type rdf:resource="https://example.org/cf321/smart-academic-advisor#Student" />
+    <a:completedCourse rdf:resource="https://example.org/cf321/smart-academic-advisor#ProgrammingI" />
+    <a:completedCourse rdf:resource="https://example.org/cf321/smart-academic-advisor#ProgrammingII" />
+    <a:completedCourse rdf:resource="https://example.org/cf321/smart-academic-advisor#DiscreteMath" />
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/cf321/smart-academic-advisor#Sara">
+    <rdf:type rdf:resource="https://example.org/cf321/smart-academic-advisor#Student" />
+    <a:completedCourse rdf:resource="https://example.org/cf321/smart-academic-advisor#ProgrammingI" />
+    <a:completedCourse rdf:resource="https://example.org/cf321/smart-academic-advisor#DiscreteMath" />
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/cf321/smart-academic-advisor#Karim">
+    <rdf:type rdf:resource="https://example.org/cf321/smart-academic-advisor#Student" />
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/cf321/smart-academic-advisor#Mina_IntroAI">
+    <rdf:type rdf:resource="https://example.org/cf321/smart-academic-advisor#CourseCandidate" />
+    <a:hasStudent rdf:resource="https://example.org/cf321/smart-academic-advisor#Mina" />
+    <a:forCourse rdf:resource="https://example.org/cf321/smart-academic-advisor#IntroAI" />
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/cf321/smart-academic-advisor#Mina_DataStructures">
+    <rdf:type rdf:resource="https://example.org/cf321/smart-academic-advisor#CourseCandidate" />
+    <a:hasStudent rdf:resource="https://example.org/cf321/smart-academic-advisor#Mina" />
+    <a:forCourse rdf:resource="https://example.org/cf321/smart-academic-advisor#DataStructures" />
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/cf321/smart-academic-advisor#Sara_ProgrammingII">
+    <rdf:type rdf:resource="https://example.org/cf321/smart-academic-advisor#CourseCandidate" />
+    <a:hasStudent rdf:resource="https://example.org/cf321/smart-academic-advisor#Sara" />
+    <a:forCourse rdf:resource="https://example.org/cf321/smart-academic-advisor#ProgrammingII" />
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/cf321/smart-academic-advisor#Sara_IntroAI">
+    <rdf:type rdf:resource="https://example.org/cf321/smart-academic-advisor#CourseCandidate" />
+    <a:hasStudent rdf:resource="https://example.org/cf321/smart-academic-advisor#Sara" />
+    <a:forCourse rdf:resource="https://example.org/cf321/smart-academic-advisor#IntroAI" />
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/cf321/smart-academic-advisor#Sara_DataStructures">
+    <rdf:type rdf:resource="https://example.org/cf321/smart-academic-advisor#CourseCandidate" />
+    <a:hasStudent rdf:resource="https://example.org/cf321/smart-academic-advisor#Sara" />
+    <a:forCourse rdf:resource="https://example.org/cf321/smart-academic-advisor#DataStructures" />
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/cf321/smart-academic-advisor#Karim_ProgrammingI">
+    <rdf:type rdf:resource="https://example.org/cf321/smart-academic-advisor#CourseCandidate" />
+    <a:hasStudent rdf:resource="https://example.org/cf321/smart-academic-advisor#Karim" />
+    <a:forCourse rdf:resource="https://example.org/cf321/smart-academic-advisor#ProgrammingI" />
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/cf321/smart-academic-advisor#Karim_DiscreteMath">
+    <rdf:type rdf:resource="https://example.org/cf321/smart-academic-advisor#CourseCandidate" />
+    <a:hasStudent rdf:resource="https://example.org/cf321/smart-academic-advisor#Karim" />
+    <a:forCourse rdf:resource="https://example.org/cf321/smart-academic-advisor#DiscreteMath" />
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/cf321/smart-academic-advisor#Karim_ProgrammingII">
+    <rdf:type rdf:resource="https://example.org/cf321/smart-academic-advisor#CourseCandidate" />
+    <a:hasStudent rdf:resource="https://example.org/cf321/smart-academic-advisor#Karim" />
+    <a:forCourse rdf:resource="https://example.org/cf321/smart-academic-advisor#ProgrammingII" />
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/cf321/smart-academic-advisor#Karim_IntroAI">
+    <rdf:type rdf:resource="https://example.org/cf321/smart-academic-advisor#CourseCandidate" />
+    <a:hasStudent rdf:resource="https://example.org/cf321/smart-academic-advisor#Karim" />
+    <a:forCourse rdf:resource="https://example.org/cf321/smart-academic-advisor#IntroAI" />
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/cf321/smart-academic-advisor#Karim_DataStructures">
+    <rdf:type rdf:resource="https://example.org/cf321/smart-academic-advisor#CourseCandidate" />
+    <a:hasStudent rdf:resource="https://example.org/cf321/smart-academic-advisor#Karim" />
+    <a:forCourse rdf:resource="https://example.org/cf321/smart-academic-advisor#DataStructures" />
+  </owl:NamedIndividual>
+  <owl:AllDisjointClasses>
+    <owl:members rdf:parseType="Collection">
+      <rdf:Description rdf:about="https://example.org/cf321/smart-academic-advisor#Student" />
+      <rdf:Description rdf:about="https://example.org/cf321/smart-academic-advisor#Course" />
+      <rdf:Description rdf:about="https://example.org/cf321/smart-academic-advisor#CourseCandidate" />
+    </owl:members>
+  </owl:AllDisjointClasses>
+  <owl:AllDifferent>
+    <owl:distinctMembers rdf:parseType="Collection">
+      <rdf:Description rdf:about="https://example.org/cf321/smart-academic-advisor#ProgrammingI" />
+      <rdf:Description rdf:about="https://example.org/cf321/smart-academic-advisor#ProgrammingII" />
+      <rdf:Description rdf:about="https://example.org/cf321/smart-academic-advisor#DiscreteMath" />
+      <rdf:Description rdf:about="https://example.org/cf321/smart-academic-advisor#IntroAI" />
+      <rdf:Description rdf:about="https://example.org/cf321/smart-academic-advisor#DataStructures" />
+      <rdf:Description rdf:about="https://example.org/cf321/smart-academic-advisor#Mina" />
+      <rdf:Description rdf:about="https://example.org/cf321/smart-academic-advisor#Sara" />
+      <rdf:Description rdf:about="https://example.org/cf321/smart-academic-advisor#Karim" />
+      <rdf:Description rdf:about="https://example.org/cf321/smart-academic-advisor#Mina_IntroAI" />
+      <rdf:Description rdf:about="https://example.org/cf321/smart-academic-advisor#Mina_DataStructures" />
+      <rdf:Description rdf:about="https://example.org/cf321/smart-academic-advisor#Sara_ProgrammingII" />
+      <rdf:Description rdf:about="https://example.org/cf321/smart-academic-advisor#Sara_IntroAI" />
+      <rdf:Description rdf:about="https://example.org/cf321/smart-academic-advisor#Sara_DataStructures" />
+      <rdf:Description rdf:about="https://example.org/cf321/smart-academic-advisor#Karim_ProgrammingI" />
+      <rdf:Description rdf:about="https://example.org/cf321/smart-academic-advisor#Karim_DiscreteMath" />
+      <rdf:Description rdf:about="https://example.org/cf321/smart-academic-advisor#Karim_ProgrammingII" />
+      <rdf:Description rdf:about="https://example.org/cf321/smart-academic-advisor#Karim_IntroAI" />
+      <rdf:Description rdf:about="https://example.org/cf321/smart-academic-advisor#Karim_DataStructures" />
+    </owl:distinctMembers>
+  </owl:AllDifferent>
+</rdf:RDF>
